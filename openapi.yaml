@@ -4,7 +4,7 @@ info:
   version: 0.1.0
   description: Vietnamese text restoration with per-session language context.
 servers:
-  - url: https://YOUR_PUBLIC_API_HOST
+  - url: https://language-gpt-production.up.railway.app
 paths:
   /health:
     get:
