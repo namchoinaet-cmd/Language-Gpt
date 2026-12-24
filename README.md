@@ -84,3 +84,16 @@ from language_gpt import process
 result = process("toi yeu viet nam")
 print(result["text"])
 ```
+
+### Deploy on Railway
+
+1. Create a Railway project from the `namchoinaet-cmd/Language-Gpt` GitHub
+   repository and deploy the `main` branch.
+2. Add `LANGUAGE_GPT_API_KEY` as a secret environment variable on the service.
+3. Generate a public HTTPS domain and confirm `GET /health` returns
+   `{"status":"online"}`.
+4. Put that domain in the `servers` URL in `openapi.yaml`, then use the
+   schema and the same bearer key in the custom GPT Action settings.
+
+Keep the service to one replica because session context is stored in process
+memory. Railway starts the service using the checked-in `Procfile`.
