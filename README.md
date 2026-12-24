@@ -85,6 +85,20 @@ result = process("toi yeu viet nam")
 print(result["text"])
 ```
 
+### Cognitive Load Reducer
+
+`clr.py` provides a standalone `CLR` utility for canonical JSON fingerprints,
+function-aware LRU caching, state deltas, pruning, result verification, and
+cache statistics:
+
+```python
+from clr import CLR
+
+clr = CLR(cache_limit=256)
+result = clr.process("total", {"values": [10, 20]}, lambda data: sum(data["values"]))
+print(result["result"])  # 30
+```
+
 ### Deploy on Railway
 
 1. Create a Railway project from the `namchoinaet-cmd/Language-Gpt` GitHub
