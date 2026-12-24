@@ -1,0 +1,102 @@
+openapi: 3.1.0
+info:
+  title: Language-GPT API
+  version: 0.1.0
+  description: Vietnamese text restoration with per-session language context.
+servers:
+  - url: https://YOUR_PUBLIC_API_HOST
+paths:
+  /health:
+    get:
+      operationId: checkLanguageGptHealth
+      summary: Check API availability
+      responses:
+        "200":
+          description: API is online
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: online
+                required:
+                  - status
+  /v1/process:
+    post:
+      operationId: processLanguageText
+      summary: Restore and process Vietnamese text
+      description: Reuse session_id from a previous response to keep context.
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                text:
+                  type: string
+                  maxLength: 10000
+                session_id:
+                  type:
+                    - string
+                    - "null"
+                  maxLength: 128
+              required:
+                - text
+      responses:
+        "200":
+          description: Processed text and language diagnostics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  input:
+                    type: string
+                  output:
+                    type: string
+                  engine:
+                    type: string
+                  status:
+                    type: string
+                    enum:
+                      - PASS
+                      - WARNING
+                  unknown_words:
+                    type: array
+                    items:
+                      type: string
+                  uncertain_words:
+                    type: array
+                    items:
+                      type: string
+                  score:
+                    type: number
+                  session_id:
+                    type: string
+                  turn:
+                    type: integer
+                required:
+                  - input
+                  - output
+                  - engine
+                  - status
+                  - unknown_words
+                  - uncertain_words
+                  - score
+                  - session_id
+                  - turn
+        "422":
+          description: Invalid request
+        "401":
+          description: Missing or invalid bearer API key
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: API key
